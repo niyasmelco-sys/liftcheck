@@ -12,6 +12,7 @@ import { listen, recordRide } from './sensors.js'
 import { pages, pdf } from './report.js'
 import { sample } from './sample.js'
 import { COLORS, color, mark } from './logo.js'
+import { counting, countOn, setCount, startCounting } from './count.js'
 
 const Logo = ({ c }) => <svg className="logo" viewBox="0 0 100 100" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark(color(c)) }} />
 const go = h => { location.hash = h }
@@ -153,6 +154,7 @@ function Report({ i, up, cfg, j }) {
 }
 
 function Settings({ cfg, put, list, add }) {
+  const [count, showCount] = useState(countOn)
   const [msg, setMsg] = useState(''), [level, setLevel] = useState(null), [meter, setMeter] = useState(''), stop = useRef(null); useEffect(() => () => stop.current?.(), [])
   const logo = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) try { put({ ...cfg, logo: await photo(f, 400, 'image/png') }) } catch { setMsg('That picture could not be opened.') } }
   const hear = async () => { setMsg(''); let s = null; try { stop.current = await listen(0, v => setLevel(s = s == null ? v : s * .9 + v * .1)) } catch { setMsg('The microphone was not available.') } }
@@ -164,8 +166,9 @@ function Settings({ cfg, put, list, add }) {
     <section className="card"><h2>Limits for new inspections</h2><p className="fine">These start as typical values, not official ones. Set them from your contract, manufacturer or local code.</p><div className="grid">{RIDE.map(r => <Field key={r.id} label={`${r.name}, ${r.unit}`} type="number" step="any" min="0" inputMode="decimal" value={cfg.limits[r.id]} onChange={set(v => put({ ...cfg, limits: { ...cfg.limits, [r.id]: v } }))} />)}<Field label="Rope tension from average, ±%" type="number" step="any" min="0" inputMode="decimal" value={cfg.limits.rope} onChange={set(v => put({ ...cfg, limits: { ...cfg.limits, rope: v } }))} /></div></section>
     <section className="card"><h2>Noise calibration</h2><p>{cfg.cal == null ? 'Phone microphones differ a lot, so LiftCheck does not show dB(A) until you compare this phone with a sound level meter.' : 'This phone is calibrated. Repeat it now and then, and after changing phone or case.'}</p>{level == null ? <p className="row"><button className="btn second" onClick={hear}>{cfg.cal == null ? 'Start calibration' : 'Calibrate again'}</button>{cfg.cal != null && <button className="plain" onClick={() => put({ ...cfg, cal: null })}>Remove calibration</button>}</p> : <><p>Play a steady sound, about 60 dB. Hold the phone beside the meter, then type what the meter shows in dB(A).</p><div className="vals"><Field label="Meter reading, dB(A)" type="number" inputMode="decimal" value={meter} onChange={set(setMeter)} /><button className="btn" disabled={!(meter > 20 && meter < 130)} onClick={keep}>Save calibration</button></div></>}</section>
     <section className="card"><h2>Backup</h2><p>Inspections are stored only on this device. Save a copy before changing phone or clearing the browser.</p><p className="row"><button className="btn second" onClick={() => hand(new Blob([JSON.stringify({ app: 'liftcheck', made: today(), inspections: list })], { type: 'application/json' }), `LiftCheck backup ${today()}.json`).catch(() => setMsg('The backup could not be saved.'))}>Save a backup</button><label className="add wide">Restore from a file<input type="file" accept=".json,application/json" onChange={restore} /></label></p></section>
-    <Install /><section className="card"><h2>About</h2><p>LiftCheck helps record ride comfort, condition and finish. It is not a safety inspection and does not replace a qualified lift inspector or a calibrated ride analyser. It has no accounts, ads or tracking, and sends nothing anywhere: reports leave this device only when you share them.</p></section></main></>
+    <Install /><section className="card"><h2>About</h2><p>LiftCheck helps record ride comfort, condition and finish. It is not a safety inspection and does not replace a qualified lift inspector or a calibrated ride analyser. It has no accounts or ads. Inspections, photos and reports leave this device only when you share them.</p>{counting && <><p>This web version counts, without names, that the app was opened (at most once a day) and installed. The counting service, GoatCounter, also sees the country and type of device. It uses no cookies and never receives anything from your inspections.</p><label className="tick"><input type="checkbox" checked={count} onChange={e => { setCount(e.target.checked); showCount(e.target.checked) }} />Count this device</label></>}</section></main></>
 }
+startCounting()
 createRoot(document.getElementById('root')).render(<App />)
 if ('serviceWorker' in navigator && import.meta.env.PROD && !Capacitor.isNativePlatform() && self === top) navigator.serviceWorker.register('./sw.js').catch(() => {})
 navigator.storage?.persist?.()
