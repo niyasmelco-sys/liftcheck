@@ -1,5 +1,7 @@
 # LiftCheck
 
+Open or install: https://niyasmelco-sys.github.io/liftcheck/
+
 Lift (elevator) ride quality and condition checks: phone ride test, rope tension, car and landings, machine room, shaft and pit, snags with photos, signatures and a PDF report. React, Vite and Capacitor. Data stays on the device.
 
 - `npm run dev`, `npm run build`, `npm test`, `node test/ui.mjs phone|small|tablet|web`
