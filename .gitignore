@@ -1,0 +1,7 @@
+node_modules
+dist
+test/shots
+*.keystore
+*.jks
+keystore.properties
+out

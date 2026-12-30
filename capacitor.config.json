@@ -1,0 +1,6 @@
+{
+  "appId": "com.liftcheck.app",
+  "appName": "LiftCheck",
+  "webDir": "dist",
+  "backgroundColor": "#1f4fd8"
+}

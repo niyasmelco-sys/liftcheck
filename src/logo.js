@@ -1,0 +1,2 @@
+// The LiftCheck mark: lift doors with a tick cut across them, under a lit "up" lamp.
+export const mark = (bg = '#1f4fd8') => `<path d="M50 7.5 59.5 20h-19Z" fill="#9fe0ff" stroke="#9fe0ff" stroke-width="2" stroke-linejoin="round"/><path d="M27 27H48.5V93H27a3 3 0 0 1-3-3V30a3 3 0 0 1 3-3Z" fill="#fff"/><path d="M51.5 27H73a3 3 0 0 1 3 3V90a3 3 0 0 1-3 3H51.5Z" fill="#d9e4ff"/><path d="M34 62 46 73.5 66.500 48" fill="none" stroke="${bg}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`
