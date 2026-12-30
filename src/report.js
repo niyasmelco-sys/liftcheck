@@ -1,14 +1,14 @@
 // Draws the report on canvases, so any language prints correctly, then wraps the pages in a PDF.
 import { RIDE, LEVELS, active, day, judge, reading, ropeState, states, tension } from './logic.js'
-import { mark } from './logo.js'
-const W = 794, H = 1123, M = 50, K = 2, INK = '#15181d', SOFT = '#535a64', LINE = '#d8dce2', BLUE = '#1f4fd8', R = W - M
+import { color, mark } from './logo.js'
+const W = 794, H = 1123, M = 50, K = 2, INK = '#15181d', SOFT = '#535a64', LINE = '#d8dce2', R = W - M
 const F = 'Barlow, "Noto Sans", system-ui, sans-serif'
 const image = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src })
 export async function pages(ins, set) {
   await Promise.all([400, 600, 700].map(w => document.fonts.load(`${w} 16px Barlow`)))
-  const j = judge(ins), out = []; let c, y
+  const j = judge(ins), hue = color(set.color), BLUE = hue.main, out = []; let c, y
   const cnv = () => { const e = document.createElement('canvas'); e.width = W * K; e.height = H * K; c = e.getContext('2d'); c.scale(K, K); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); out.push(e) }
-  const logo = await image(set.logo || 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="${BLUE}"/>${mark()}</svg>`))
+  const logo = await image(set.logo || 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="${BLUE}"/>${mark(hue)}</svg>`))
   const text = (s, x, at, size = 13, w = 400, col = INK, align = 'left', max) => { c.font = `${w} ${size}px ${F}`; c.fillStyle = col; c.textAlign = align; s = String(s); if (max) while (s.length > 1 && c.measureText(s).width > max) s = s.replace(/…$/, '').slice(0, -1) + '…'; c.fillText(s, x, at) }
   const wrap = (s, max, size, w = 400) => { c.font = `${w} ${size}px ${F}`; const lines = []; for (const para of String(s).split('\n')) { let l = ''; for (let word of para.split(/\s+/)) { while (c.measureText(word).width > max) { let n = word.length; while (c.measureText(word.slice(0, n)).width > max) n--; if (l) lines.push(l); l = ''; lines.push(word.slice(0, n)); word = word.slice(n) } if (l && c.measureText(l + ' ' + word).width > max) { lines.push(l); l = word } else l = l ? l + ' ' + word : word } lines.push(l) } return lines }
   const block = (s, x, max, size = 13, w = 400, col = INK, lh = 1.4) => { for (const l of wrap(s, max, size, w)) { text(l, x, y + size, size, w, col); y += size * lh } }
