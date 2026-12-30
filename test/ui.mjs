@@ -14,7 +14,7 @@ p.setDefaultTimeout(8000); p.on('pageerror', e => bad.push(e.message)); p.on('co
 const btn = (n, exact = true) => p.getByRole('button', { name: n, exact }).first(), tab = async n => { await p.locator('.tabs a', { hasText: n }).click(); await p.waitForTimeout(150) }
 const fits = async l => { const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button,.tabs a,.parts a,select')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.textContent.slice(0, 20)), cut: [...document.querySelectorAll('button,.tag,.tabs a,h1,h2,h3,label span')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 2).map(e => e.textContent.slice(0, 30)) })); assert.deepEqual(r, { over: 0, small: [], cut: [] }, l) }
 const shot = (l, full = false) => p.screenshot({ path: `${out}/${name}-${l}.png`, fullPage: full })
-await p.goto(U); await p.waitForSelector('.empty'); await fits('home'); await shot('0-home')
+await p.goto(U); await p.waitForSelector('.empty'); assert.equal(await p.locator('.hero').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(10, 102, 112)'); await fits('home'); await shot('0-home')
 // A new inspection, by hand
 await btn('New inspection').click(); await p.getByLabel('Building or project').fill('மத்திய கோபுரம் Tower'); await p.getByLabel('Lift number').fill('L2'); await p.getByLabel('Inspector').fill('Test Person'); await fits('details'); await shot('1-details')
 await tab('Ride'); await fits('ride'); await shot('2-ride')

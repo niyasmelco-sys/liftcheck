@@ -38,7 +38,7 @@ export const LEVELS = [['critical', 'Critical', 'Safety risk. Stop using the lif
 export const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 export const day = s => { const [y, m, d] = (s || '').split('-').map(Number); return y ? `${d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}` : '' }
-export const blankSettings = { company: '', logo: '', color: 'blue', inspector: '', limits: Object.fromEntries(RIDE.map(r => [r.id, r.limit])), cal: null }
+export const blankSettings = { company: '', logo: '', color: 'teal', inspector: '', limits: Object.fromEntries(RIDE.map(r => [r.id, r.limit])), cal: null }
 blankSettings.limits.rope = 5
 export const newInspection = (s = blankSettings) => ({ id: id(), made: Date.now(), building: '', lift: '', kind: 'Passenger', load: '', speed: '', floors: '', inspector: s.inspector, date: today(), notes: '', limits: { ...blankSettings.limits, ...s.limits }, runs: [], entered: {}, skipped: {}, parts: {}, ropes: { count: 6, method: 'meter', unit: 'kg', car: [], cwt: [], at: '' }, visual: {}, snags: [], sign: { inspector: {}, client: {} } })
 export const newSnag = o => ({ id: id(), title: '', level: 'minor', where: '', action: '', who: '', due: '', status: 'open', photos: [], after: [], from: '', ...o })

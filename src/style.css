@@ -1,4 +1,4 @@
-:root{color-scheme:light;--main:#1f4fd8;--ink:#15181d;--soft:#535a64;--line:#d8dce2;--ground:#fff;--tint:#eef2fd}
+:root{color-scheme:light;--main:#0a6670;--ink:#15181d;--soft:#535a64;--line:#d8dce2;--ground:#fff;--tint:#e8f4f4}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul{padding:0;list-style:none}h2{font-size:22px;line-height:1.2}h3{font-size:18px;line-height:1.25}small{font-size:14px}
